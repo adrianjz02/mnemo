@@ -167,10 +167,15 @@ Kafka, Kubernetes, Helm et AWS n'apparaissent pas avant leur version.
 - Jamais un état signalé par la couleur seule. Zones cliquables de 48 px
   au moins. Version calme si l'appareil demande moins d'animations.
 
-## Commits
+## Git
 
-- Les messages de commit sont en anglais. Le reste (échanges, documentation)
-  reste en français.
+- Messages de commit, noms de branches et merge requests en anglais. Le reste
+  (échanges, documentation) reste en français.
+- Jamais de commit direct sur `main` : une branche par sujet, fusionnée par
+  merge request, puis supprimée.
+- Branches : `type/description-courte`, par exemple `feat/classic-mode-draw`.
+- Commits : `type: description` à l'impératif (Conventional Commits).
+- Types : `feat`, `fix`, `test`, `refactor`, `docs`, `chore`.
 
 ## Commandes
 
