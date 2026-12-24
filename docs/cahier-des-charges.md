@@ -43,7 +43,8 @@ Le rôle de chaque technologie est détaillé dans la partie [Rôle de chaque te
 
 Une partie enchaîne des questions à choix multiples et vise la mémorisation à long terme.
 
-- **Comptes joueurs.** Chaque joueur dispose d’un compte.
+- **Comptes joueurs.** Un joueur peut créer un compte pour enregistrer ses parties et retrouver son historique.
+- **Mode invité.** On peut aussi jouer sans compte. Les parties d’un invité ne sont pas enregistrées, et ses questions sont tirées entièrement au hasard.
 - **Thèmes.** Les questions sont réparties en différents thèmes.
 - **Séries de QCM.** Chaque thème propose une série de questions à choix multiples.
 - **Paliers de difficulté.** Les questions sont classées en trois paliers : facile, moyen et difficile. Le joueur choisit librement son palier.
@@ -99,6 +100,7 @@ Une série compte 10 questions, tirées au hasard dans le thème et la difficult
 - **Série à cheval sur deux cycles.** Quand il reste moins de 10 questions, la série est complétée par les premières questions du cycle suivant. Les questions déjà placées dans la série sont repoussées plus loin dans le nouveau mélange, pour éviter tout doublon.
 - **Partie abandonnée.** Seules les questions auxquelles le joueur a répondu comptent comme vues. La question affichée au moment de l’abandon compte comme fausse : elle est vue et rejoint le mode Revanche. Les questions qui restaient ouvrent sa série suivante.
 - **Ordre propre à chaque joueur.** Deux joueurs ne parcourent pas les questions dans le même ordre.
+- **Invité.** Le parcours sans répétition ne s’applique qu’aux joueurs connectés. Pour un invité, chaque série est tirée au hasard, sans tenir compte des précédentes : une question déjà vue peut y reparaître.
 - **Thème seul.** Quand le joueur ne choisit que le thème, les questions viennent d’un paquet à part, qui réunit toutes les difficultés du thème. Ce paquet est indépendant des trois autres : une question déjà vue dans une difficulté peut y reparaître.
 
 Exemple avec la culture générale facile et ses 215 questions : 21 séries de 10 questions, puis une 22e série formée des 5 dernières et des 5 premières du nouveau mélange.
@@ -174,7 +176,7 @@ Sous chaque version figure le critère qui permet de la considérer comme termin
 2. Service Questions : import d’un premier thème depuis Open Trivia Database.
 3. Traduction avec DeepL : mesure sur 50 questions, puis traduction thème par thème.
 4. Service Joueurs : inscription et connexion.
-5. Service Jeu : mode Classique, tirage des séries, minuteur, réponse immédiate. Il lit les questions auprès du service Questions par API REST.
+5. Service Jeu : mode Classique, avec un compte ou en invité, tirage des séries, minuteur, réponse immédiate. Il lit les questions auprès du service Questions par API REST.
 6. Interface Angular : accueil, choix du thème et du palier, question, fin de partie.
 7. Docker Compose, pour lancer l’ensemble en une commande.
 
@@ -406,13 +408,13 @@ Les technologies sont classées de la plus essentielle à la moins essentielle :
 
 - L’inscription et la connexion.
 - Des mots de passe stockés chiffrés.
-- Des adresses de l’API protégées : seul un joueur connecté peut jouer.
+- Des adresses de l’API protégées : un invité peut jouer, mais seul un joueur connecté accède à son compte et à son historique.
 
-**Exemple.** Une requête envoyée sans preuve de connexion valide est refusée avant d’atteindre les règles du jeu.
+**Exemple.** Une requête qui demande l’historique d’un joueur sans preuve de connexion valide est refusée avant d’atteindre le service.
 
 **Pourquoi ce rang.** Le quiz peut tourner sans lui. C’est pourtant lui qui permet de savoir quel joueur a raté quelles questions.
 
-**Décision.** Le site a des comptes joueurs.
+**Décision.** Le site a des comptes joueurs, mais on peut jouer en invité.
 
 ## 13. Spring Batch
 
