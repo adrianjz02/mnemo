@@ -44,7 +44,7 @@ Le rôle de chaque technologie est détaillé dans la partie [Rôle de chaque te
 Une partie enchaîne des questions à choix multiples et vise la mémorisation à long terme.
 
 - **Comptes joueurs.** Un joueur peut créer un compte pour enregistrer ses parties et retrouver son historique.
-- **Mode invité.** On peut aussi jouer sans compte. Les parties d’un invité ne sont pas enregistrées, et ses questions sont tirées entièrement au hasard.
+- **Mode invité.** On peut aussi jouer sans compte. Les parties d’un invité ne sont pas enregistrées, et ses questions sont tirées entièrement au hasard. Les quatre modes de jeu lui sont ouverts.
 - **Thèmes.** Les questions sont réparties en différents thèmes.
 - **Séries de QCM.** Chaque thème propose une série de questions à choix multiples.
 - **Paliers de difficulté.** Les questions sont classées en trois paliers : facile, moyen et difficile. Le joueur choisit librement son palier.
@@ -100,7 +100,7 @@ Une série compte 10 questions, tirées au hasard dans le thème et la difficult
 - **Série à cheval sur deux cycles.** Quand il reste moins de 10 questions, la série est complétée par les premières questions du cycle suivant. Les questions déjà placées dans la série sont repoussées plus loin dans le nouveau mélange, pour éviter tout doublon.
 - **Partie abandonnée.** Seules les questions auxquelles le joueur a répondu comptent comme vues. La question affichée au moment de l’abandon compte comme fausse : elle est vue et rejoint le mode Revanche. Les questions qui restaient ouvrent sa série suivante.
 - **Ordre propre à chaque joueur.** Deux joueurs ne parcourent pas les questions dans le même ordre.
-- **Invité.** Le parcours sans répétition ne s’applique qu’aux joueurs connectés. Pour un invité, chaque série est tirée au hasard, sans tenir compte des précédentes : une question déjà vue peut y reparaître.
+- **Invité.** Le parcours sans répétition ne s’applique qu’aux joueurs connectés. Pour un invité, chaque série est tirée au hasard, sans tenir compte des précédentes : une question déjà vue peut y reparaître, mais jamais deux fois dans la même série.
 - **Thème seul.** Quand le joueur ne choisit que le thème, les questions viennent d’un paquet à part, qui réunit toutes les difficultés du thème. Ce paquet est indépendant des trois autres : une question déjà vue dans une difficulté peut y reparaître.
 
 Exemple avec la culture générale facile et ses 215 questions : 21 séries de 10 questions, puis une 22e série formée des 5 dernières et des 5 premières du nouveau mélange.
