@@ -36,7 +36,7 @@ d'aller vite, c'est que je sache expliquer chaque ligne en entretien.
 ### Ce que tu peux écrire, et que je relis
 
 - La création des projets et des dossiers.
-- Le CSS repris des maquettes (`docs/maquettes/`).
+- Le CSS repris du design, dont je te donne le lien.
 - Les classes répétitives et les données de test.
 - Le premier jet du pipeline et des fichiers Docker suivants.
 
@@ -110,8 +110,7 @@ mnemo/
 ├── web/                  Angular
 ├── docs/
 │   ├── cahier-des-charges.md
-│   ├── demarche.md
-│   └── maquettes/
+│   └── demarche.md
 ├── .gitlab-ci.yml
 └── CLAUDE.md
 ```
