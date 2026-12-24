@@ -1,93 +1,85 @@
-# mnemo
+# Mnémo
 
+Un quiz de culture générale en français, jouable dans le navigateur et pensé pour retenir ce qu'on apprend : les questions ratées reviennent jusqu'à ce qu'on y réponde juste.
 
+> **État du projet : version 1 en cours, pas encore jouable.** Le cahier des charges est écrit, le développement des services commence.
 
-## Getting started
+Le dépôt principal est sur [GitLab](https://gitlab.com/adrianjz02/mnemo), où se trouvent les merge requests. Le dépôt GitHub en est une copie automatique.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Le jeu
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Onze thèmes, trois paliers de difficulté et 30 secondes par question. La bonne réponse s'affiche dès que le joueur a répondu. On peut jouer en invité, ou créer un compte pour enregistrer ses parties.
 
-## Add your files
+- **Classique** : une série de 10 questions sur un thème, au palier de son choix.
+- **Revanche** : uniquement les questions ratées en Classique.
+- **Arcade** : des questions sans fin, avec trois vies et un combo.
+- **Quotidien** : chaque jour, les mêmes 20 questions pour tout le monde.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Architecture
 
+Le back-end est découpé en trois services, chacun avec sa propre base PostgreSQL.
+
+- **Questions** importe les questions d'Open Trivia Database et les traduit en français avec DeepL.
+- **Jeu** déroule la partie : tirage des séries, minuteur, vérification des réponses.
+- **Joueurs** gère les comptes, l'historique et les questions ratées.
+
+```mermaid
+flowchart LR
+    otdb["Open Trivia Database"] --> questions
+    deepl["DeepL"] --> questions
+    web["Interface Angular"] -->|REST| jeu["Service Jeu"]
+    web -->|REST| joueurs["Service Joueurs"]
+    jeu -->|"REST (version 1)"| questions["Service Questions"]
+    questions -.->|"Kafka (version 2) : question publiée"| jeu
+    jeu -.->|"Kafka (version 2) : réponse donnée"| joueurs
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/adrianjz02/mnemo.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
+Les flèches en pointillé arrivent avec la version 2.
 
-* [Set up project integrations](https://gitlab.com/adrianjz02/mnemo/-/settings/integrations)
+## Stack technique
 
-## Collaborate with your team
+**Version 1**
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+- Back-end : Java 25, Spring Boot, Spring Data JPA (Hibernate), Spring Security, Spring Batch
+- Données : PostgreSQL
+- Front-end : Angular
+- Tests : JUnit
+- Outils : Maven, Docker Compose, GitLab CI/CD
 
-## Test and Deploy
+**Prévu ensuite** : Kafka (version 2), puis Kubernetes, Helm et AWS (version 4).
 
-Use the built-in continuous integration in GitLab.
+## Feuille de route
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+- [ ] **Version 1** : une partie Classique se joue de bout en bout
+- [ ] **Version 2** : Kafka et le mode Revanche
+- [ ] **Version 3** : les modes Arcade et Quotidien
+- [ ] **Version 4** : le site est en ligne, avec Kubernetes, Helm et AWS
 
-***
+## Choix techniques
 
-# Editing this README
+- **Des microservices pour un quiz ?** Une seule application suffirait. Ce découpage est un choix d'apprentissage : il me fait travailler la communication entre services, une base par service et le déploiement.
+- **Le temps est compté par le serveur.** Un minuteur géré par le navigateur pourrait être modifié par le joueur. Fermer la page n'arrête donc pas le temps.
+- **Les règles sont développées en TDD.** Chaque règle du jeu a son test, écrit avant le code. Les cas limites du cahier des charges fournissent les premiers tests.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Usage de l'IA
 
-## Suggestions for a good README
+Je construis Mnémo pour progresser, avec Claude Code comme assistant.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- **J'écris moi-même** les règles du jeu, les entités JPA, la configuration de Spring Security, les échanges Kafka, les composants Angular et le premier Dockerfile.
+- **L'IA m'aide** pour la structure des projets, le CSS, les classes répétitives, les données de test, les premiers jets de configuration et de documentation, et la relecture. Je relis tout ce qu'elle produit.
 
-## Name
-Choose a self-explaining name for your project.
+Les consignes que je lui donne sont publiques : [CLAUDE.md](CLAUDE.md).
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Documentation
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- [Cahier des charges](docs/cahier-des-charges.md) : règles du jeu, architecture et versions
+- [Démarche](docs/demarche.md) : les étapes suivies avant la première ligne de code
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Licences
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+- **Code** : [MIT](LICENSE). Les skills de `.claude/skills/` viennent d'autres auteurs, listés dans [skills-lock.json](skills-lock.json), et gardent leur propre licence.
+- **Questions** : elles proviennent d'[Open Trivia Database](https://opentdb.com/), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Mnémo les traduit en français, et ces traductions restent sous la même licence.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Contact
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Adrian Jimenez : [github.com/adrianjz02](https://github.com/adrianjz02)
