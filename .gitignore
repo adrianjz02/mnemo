@@ -1,0 +1,33 @@
+# Secrets : jamais dans le dépôt
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+target/
+*.class
+*.log
+hs_err_pid*
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Réglages personnels de Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
