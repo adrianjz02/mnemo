@@ -61,7 +61,6 @@ installée, retire sa ligne.
 
 | Étape | Skill | Source |
 |---|---|---|
-| Création du premier service Spring Boot | `java-springboot` | `github/awesome-copilot` |
 | Création des premières tables | `supabase-postgres-best-practices` | `supabase/agent-skills` |
 | Début de l'interface Angular | `angular-developer` | `angular/skills` |
 
